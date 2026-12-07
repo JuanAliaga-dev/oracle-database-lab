@@ -1,0 +1,4 @@
+== EVIDENCIA alumno=E002 hora=2026-12-07T10:28:25Z origen=t8/INC-807_romper
+== EVIDENCIA contenedor=9aa1f0c03ca0 dbid=1509902213 arranque=2026-12-07T10:23:18 scn=11471102
+== INC-807 · romper · alumno E002 · semilla 2
+Roto: el script de mantenimiento /tmp/t8/mantenimiento_807.sql (dentro del contenedor) falla. Debe ampliar ESTADO a VARCHAR2(14).
