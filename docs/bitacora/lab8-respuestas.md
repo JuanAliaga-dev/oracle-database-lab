@@ -31,7 +31,21 @@ CÓMO SE RELLENA
 
 ## Parte B · C13 · SAVEPOINT y LOCK TABLE
 1. Saldos de 501, 502 y 503 antes y después del arreglo. ¿Qué deshace ROLLBACK TO SAVEPOINT, qué deja y por qué la transacción sigue abierta?
+Antes del arreglo, los saldos de las cuentas 501, 502 y 503 eran 1000, 1000 y 0 €. Después del arreglo son 900, 1100 y 0 €. ROLLBACK TO SAVEPOINT deshace los cambios posteriores al punto de guardado, conservando los anteriores. La transacción sigue abierta hasta ejecutar COMMIT o ROLLBACK completo.
+
+Evidencias:
+
+20261207T095907Z_C13_entender.txt
+
+20261207T095924Z_C13_diagnosticar.txt
+
+20261207T100001Z_C13_validar.txt
+
 2. ¿Por qué S2, que ya esperaba la fila 502, siguió esperando tras el ROLLBACK TO, y S3 sí la obtuvo? ¿Qué modo TM tenía la tabla y por qué SHARE NOWAIT dio ORA-00054 y ROW SHARE no?
+
+La sesión S2 (SID 210) seguía esperando a la sesión S1 (SID 223) porque ya estaba en la cola de espera de su transacción. S3 pudo bloquear la fila 502 porque ROLLBACK TO había liberado ese bloqueo. La tabla CUENTA tenía un bloqueo TM en modo RX(3), incompatible con SHARE, que produjo ORA-00054, pero compatible con ROW SHARE.
+Evidencia:
+20261207T095924Z_C13_diagnosticar.txt
 
 ## Parte B · C14 · Lectura consistente del cuadre
 1. DIFERENCIA con READ COMMITTED, con SERIALIZABLE y con READ ONLY. ¿Por qué cambia, si cada consulta es consistente por sí sola?
